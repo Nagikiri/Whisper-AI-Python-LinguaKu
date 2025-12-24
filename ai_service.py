@@ -67,11 +67,14 @@ async def root():
 
 @app.get("/health")
 async def health_check():
-    """Detailed health check"""
+    """
+    Health check endpoint for Render.com and monitoring
+    Returns simple JSON status for uptime checks
+    """
     return {
-        "success": True,
+        "status": "UP",
+        "service": "LinguaKu AI",
         "whisper_loaded": model is not None,
-        "status": "healthy" if model else "model_not_loaded",
         "timestamp": datetime.now().isoformat()
     }
 
@@ -183,8 +186,8 @@ async def transcribe_audio(file: UploadFile = File(...)):
         )
 
 if __name__ == "__main__":
-    # Get port from environment variable (Railway compatible)
-    port = int(os.getenv("PORT", 7000))
+    # Get port from environment variable (Render.com uses PORT=3000)
+    port = int(os.getenv("PORT", 3000))
     
     logger.info("=" * 50)
     logger.info("🚀 Starting LinguaKu AI Microservice")
